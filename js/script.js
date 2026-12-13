@@ -34,7 +34,7 @@
     const size = 12 + Math.random() * 22;
     el.style.left = Math.random() * 100 + "vw";
     el.style.fontSize = size + "px";
-    el.style.color = Math.random() > 0.5 ? "#ee8fab" : "#d6455d";
+    el.style.color = Math.random() > 0.5 ? "#d9a98f" : "#c4545f";
     el.style.setProperty("--drift", (Math.random() * 120 - 60) + "px");
     el.style.setProperty("--spin", (Math.random() * 80 - 40) + "deg");
     const duration = 8 + Math.random() * 9;
@@ -230,7 +230,7 @@
       h.style.left = x + "px";
       h.style.top = y + "px";
       h.style.fontSize = 16 + Math.random() * 24 + "px";
-      h.style.color = Math.random() > 0.5 ? "#d6455d" : "#ee8fab";
+      h.style.color = Math.random() > 0.5 ? "#c4545f" : "#d9a98f";
       h.style.setProperty("--dx", Math.cos(angle) * dist + "px");
       h.style.setProperty("--dy", Math.sin(angle) * dist - 60 + "px");
       h.style.setProperty("--rot", Math.random() * 60 - 30 + "deg");
@@ -238,6 +238,71 @@
       setTimeout(() => h.remove(), 1900);
     }
   }
+
+  /* =======================================================
+     8b. PHOTO GALLERY + LIGHTBOX
+     The gallery opens with a button. Click a photo to view it big;
+     use the arrows, swipe, or the keyboard (← → Esc) to move around.
+     ======================================================= */
+  const galleryBtn  = $("galleryBtn");
+  const galleryGrid = $("galleryGrid");
+  const lightbox = $("lightbox");
+  const lbImg = $("lbImg");
+  const lbCap = $("lbCap");
+  const shots = [...document.querySelectorAll(".shot")];
+  let current = 0;
+  let lastFocus = null;
+
+  galleryBtn.addEventListener("click", (e) => {
+    const open = galleryGrid.classList.toggle("hidden") === false;
+    galleryBtn.setAttribute("aria-expanded", String(open));
+    galleryBtn.textContent = open ? "Hide Our Little Gallery ♡" : "Open Our Little Gallery ♡";
+    if (open) {
+      const r = e.currentTarget.getBoundingClientRect();
+      heartBurst(r.left + r.width / 2, r.top, 10);
+      setTimeout(() => galleryGrid.scrollIntoView({ behavior: "smooth", block: "start" }), 150);
+    }
+  });
+
+  function showShot(i) {
+    current = (i + shots.length) % shots.length;
+    const img = shots[current].querySelector("img");
+    lbImg.src = img.getAttribute("src");
+    lbImg.alt = img.alt;
+    lbCap.textContent = shots[current].querySelector("figcaption").textContent;
+  }
+  function openLightbox(i) {
+    lastFocus = document.activeElement;
+    showShot(i);
+    lightbox.classList.remove("hidden");
+    document.body.classList.add("locked");
+    $("lbClose").focus();
+  }
+  function closeLightbox() {
+    lightbox.classList.add("hidden");
+    document.body.classList.remove("locked");
+    if (lastFocus) lastFocus.focus();
+  }
+  shots.forEach((s, i) => s.querySelector(".shot-btn").addEventListener("click", () => openLightbox(i)));
+  $("lbClose").addEventListener("click", closeLightbox);
+  $("lbPrev").addEventListener("click", () => showShot(current - 1));
+  $("lbNext").addEventListener("click", () => showShot(current + 1));
+  lightbox.addEventListener("click", (e) => { if (e.target === lightbox) closeLightbox(); });
+  document.addEventListener("keydown", (e) => {
+    if (lightbox.classList.contains("hidden")) return;
+    if (e.key === "Escape") closeLightbox();
+    if (e.key === "ArrowLeft") showShot(current - 1);
+    if (e.key === "ArrowRight") showShot(current + 1);
+  });
+  // Swipe on phones
+  let touchX = null;
+  lightbox.addEventListener("touchstart", (e) => { touchX = e.touches[0].clientX; }, { passive: true });
+  lightbox.addEventListener("touchend", (e) => {
+    if (touchX === null) return;
+    const dx = e.changedTouches[0].clientX - touchX;
+    if (Math.abs(dx) > 50) showShot(current + (dx < 0 ? 1 : -1));
+    touchX = null;
+  }, { passive: true });
 
   /* =======================================================
      9. FINAL SURPRISE

@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>For My Bibib ♡</title>
   <meta name="description" content="A little surprise for Claire." />
-  <meta name="theme-color" content="#fbe4e8" />
+  <meta name="theme-color" content="#fbf4e6" />
   <!-- Tiny heart favicon (inline SVG, no extra file needed) -->
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%92%97%3C/text%3E%3C/svg%3E" />
   <!-- Fonts: elegant script/serif headings + readable body -->
@@ -46,6 +46,7 @@
         <a href="#about">Claire</a>
         <a href="#nurse">Future Nurse</a>
         <a href="#nicknames">Nicknames</a>
+        <a href="#gallery">Gallery</a>
         <a href="#letter">Letter</a>
         <a href="#surprise">Surprise</a>
       </nav>
@@ -194,7 +195,40 @@
     </section>
 
     <!-- =====================================================
-         5. LOVE LETTER
+         5. PHOTO GALLERY (opens with a button)
+         ✏️ EDIT: to change a photo, replace the file in assets/images/
+         (keep the same name) or change the src. Edit the captions below.
+         ===================================================== -->
+    <section id="gallery" class="section gallery-sec reveal">
+      <div class="container center">
+        <p class="eyebrow">Our little memories</p>
+        <h2 class="section-title">Our Little Gallery</h2>
+        <p class="section-sub">A few of my favorite moments with you.</p>
+        <button id="galleryBtn" class="btn btn-primary" type="button" aria-expanded="false" aria-controls="galleryGrid">Open Our Little Gallery ♡</button>
+
+        <div id="galleryGrid" class="gallery-grid hidden">
+          <figure class="shot"><button type="button" class="shot-btn" aria-label="Open photo: Hammock days"><img src="assets/images/photo-1.jpg" alt="Us together in a hammock" loading="lazy" /></button><figcaption>Hammock days ♡</figcaption></figure>
+          <figure class="shot"><button type="button" class="shot-btn" aria-label="Open photo: That smile"><img src="assets/images/photo-2.jpg" alt="Claire smiling in the hammock" loading="lazy" /></button><figcaption>That smile ♡</figcaption></figure>
+          <figure class="shot"><button type="button" class="shot-btn" aria-label="Open photo: A kiss on the cheek"><img src="assets/images/photo-3.jpg" alt="A kiss on the cheek" loading="lazy" /></button><figcaption>A kiss on the cheek</figcaption></figure>
+          <figure class="shot"><button type="button" class="shot-btn" aria-label="Open photo: Holding hands"><img src="assets/images/photo-4.jpg" alt="Holding hands" loading="lazy" /></button><figcaption>Holding hands</figcaption></figure>
+          <figure class="shot"><button type="button" class="shot-btn" aria-label="Open photo: Quiet nights"><img src="assets/images/photo-5.jpg" alt="Relaxing together at night" loading="lazy" /></button><figcaption>Quiet nights</figcaption></figure>
+          <figure class="shot"><button type="button" class="shot-btn" aria-label="Open photo: Klerkler moments"><img src="assets/images/photo-6.jpg" alt="A funny blurry moment" loading="lazy" /></button><figcaption>Klerkler moments 😝</figcaption></figure>
+          <figure class="shot"><button type="button" class="shot-btn" aria-label="Open photo: Video call dates"><img src="assets/images/photo-7.jpg" alt="A video call date" loading="lazy" /></button><figcaption>Video call dates</figcaption></figure>
+          <figure class="shot"><button type="button" class="shot-btn" aria-label="Open photo: Cozy with you"><img src="assets/images/photo-8.jpg" alt="Cozy video call" loading="lazy" /></button><figcaption>Cozy with you</figcaption></figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- Lightbox (big photo viewer) -->
+    <div id="lightbox" class="lightbox hidden" role="dialog" aria-modal="true" aria-label="Photo viewer">
+      <button class="lb-close" id="lbClose" type="button" aria-label="Close">✕</button>
+      <button class="lb-nav lb-prev" id="lbPrev" type="button" aria-label="Previous photo">‹</button>
+      <figure class="lb-fig"><img id="lbImg" src="" alt="" /><figcaption id="lbCap"></figcaption></figure>
+      <button class="lb-nav lb-next" id="lbNext" type="button" aria-label="Next photo">›</button>
+    </div>
+
+    <!-- =====================================================
+         6. LOVE LETTER
          ===================================================== -->
     <section id="letter" class="section letter-sec reveal">
       <div class="container narrow">
@@ -241,7 +275,7 @@
     </section>
 
     <!-- =====================================================
-         6. INTERACTIVE SURPRISE
+         7. INTERACTIVE SURPRISE
          ===================================================== -->
     <section id="surprise" class="section surprise reveal">
       <div class="container narrow center">
