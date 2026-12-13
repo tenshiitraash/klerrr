@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>For My Bibib ♡</title>
+  <meta name="description" content="A little surprise for Claire." />
+  <meta name="theme-color" content="#fbe4e8" />
+  <!-- Tiny heart favicon (inline SVG, no extra file needed) -->
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%92%97%3C/text%3E%3C/svg%3E" />
+  <!-- Fonts: elegant script/serif headings + readable body -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Dancing+Script:wght@600;700&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body class="locked">
+
+  <!-- Floating hearts + sparkles live here (filled by JS) -->
+  <div id="floaters" aria-hidden="true"></div>
+
+  <!-- =====================================================
+       1. LANDING / WELCOME SCREEN
+       ===================================================== -->
+  <section id="landing" class="landing">
+    <div class="landing-inner">
+      <p class="eyebrow">Hi, Claire ♡</p>
+      <h1 class="landing-title">For My <span class="script">Bibib</span> <span class="beat">♡</span></h1>
+      <p class="landing-sub">I made you a tiny corner of the internet, just because you deserve one.</p>
+      <p class="landing-tease">(Yes, you too, <em>Klerkler</em>. 😌)</p>
+      <button id="openBtn" class="btn btn-primary" type="button">Open Your Little Surprise ♡</button>
+      <p class="landing-hint">Tip: turn your sound on 🎧</p>
+    </div>
+  </section>
+
+  <!-- =====================================================
+       MAIN SITE (hidden until the button is clicked)
+       ===================================================== -->
+  <div id="site" class="site hidden">
+
+    <!-- Navigation -->
+    <header class="nav" id="nav">
+      <a href="#about" class="nav-logo script">Bibib ♡</a>
+      <button class="nav-toggle" id="navToggle" aria-label="Toggle menu" aria-expanded="false">☰</button>
+      <nav id="navLinks" class="nav-links">
+        <a href="#about">Claire</a>
+        <a href="#nurse">Future Nurse</a>
+        <a href="#nicknames">Nicknames</a>
+        <a href="#letter">Letter</a>
+        <a href="#surprise">Surprise</a>
+      </nav>
+    </header>
+
+    <!-- =====================================================
+         2. ABOUT CLAIRE
+         ===================================================== -->
+    <section id="about" class="section about reveal">
+      <div class="container narrow">
+        <p class="eyebrow">About my favorite person</p>
+        <h2 class="section-title">Claire <span class="heart">♡</span></h2>
+        <div class="about-card">
+          <!-- ✏️ EDIT: replace with a photo of her! Put it in assets/images and uncomment. -->
+          <!-- <img src="assets/images/claire.jpg" alt="Claire" class="portrait" /> -->
+          <p>
+            Claire, you're the kind of person who makes ordinary days feel softer.
+            You're kind without trying, strong without making a big deal of it,
+            and somehow you still find the energy to care about everyone else.
+          </p>
+          <p>
+            I know nursing school can be really, really hard. The exams, the
+            clinicals, the endless things to memorize. But I want you to
+            know I'm proud of you. Every single day. Even on the days you
+            don't feel proud of yourself.
+          </p>
+          <p>
+            And yes, you're my Bibib. You're also my <strong>Klerkler</strong>
+            (don't roll your eyes, I can feel it through the screen). 😆
+          </p>
+        </div>
+        <div class="chips">
+          <span class="chip">Kind-hearted</span>
+          <span class="chip">Hardworking</span>
+          <span class="chip">Stronger than she thinks</span>
+          <span class="chip">Klerkler (affectionate)</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================
+         3. NURSING STUDENT APPRECIATION
+         ===================================================== -->
+    <section id="nurse" class="section nurse reveal">
+      <div class="container">
+        <p class="eyebrow">For the girl in scrubs-to-be</p>
+        <h2 class="section-title">To My Favorite Future Nurse <span class="heart">♡</span></h2>
+
+        <!-- Animated heartbeat (ECG) line -->
+        <div class="ecg-wrap" aria-hidden="true">
+          <svg class="ecg" viewBox="0 0 600 80" preserveAspectRatio="none">
+            <path class="ecg-path" d="M0 40 H180 L205 40 L220 12 L240 68 L258 24 L272 40 H420 L440 40 L452 22 L466 58 L480 40 H600" />
+          </svg>
+        </div>
+
+        <div class="nurse-grid">
+          <article class="nurse-card">
+            <div class="icon">📚</div>
+            <h3>Your Hard Work</h3>
+            <p>All those long study sessions, the highlighters running dry, the 'one more chapter' that turns into three. I see how hard you work, and it matters.</p>
+          </article>
+          <article class="nurse-card">
+            <div class="icon">🩺</div>
+            <h3>Your Determination</h3>
+            <p>Nursing school is tough, and you keep showing up anyway. That kind of determination is exactly what makes a great nurse.</p>
+          </article>
+          <article class="nurse-card">
+            <div class="icon">💗</div>
+            <h3>Your Heart</h3>
+            <p>Your patients are going to be so lucky. You'll care for them the way you care for everyone, with real warmth. I'm so proud of who you're becoming.</p>
+          </article>
+          <article class="nurse-card">
+            <div class="icon">🩹</div>
+            <h3>Take Care of You</h3>
+            <p>Reminder from your biggest fan: rest, eat a real meal, and drink some water. Right now, actually. I'll wait. 💧</p>
+          </article>
+        </div>
+
+        <!-- Self-care checklist (interactive) -->
+        <div class="selfcare">
+          <h3 class="script">Bibib's Little Self-Care Check</h3>
+          <ul class="checklist" id="checklist">
+            <li><label><input type="checkbox" /> <span>Drank some water 💧</span></label></li>
+            <li><label><input type="checkbox" /> <span>Ate something (a real meal, not just coffee) 🍚</span></label></li>
+            <li><label><input type="checkbox" /> <span>Took a short rest 😴</span></label></li>
+            <li><label><input type="checkbox" /> <span>Reminded myself I'm doing great ✨</span></label></li>
+          </ul>
+          <p class="checklist-msg" id="checklistMsg" aria-live="polite"></p>
+        </div>
+
+        <blockquote class="big-quote">
+          “You spend so much time taking care of others someday, but please
+          don't forget that someone wants to take care of you, too.”
+        </blockquote>
+      </div>
+    </section>
+
+    <!-- =====================================================
+         4. OUR LITTLE NICKNAMES
+         ===================================================== -->
+    <section id="nicknames" class="section nicknames reveal">
+      <div class="container">
+        <p class="eyebrow">Our little language</p>
+        <h2 class="section-title">Our Little Nicknames</h2>
+        <p class="section-sub">Tap or hover on a card ♡</p>
+
+        <div class="flip-grid">
+          <!-- BIBIB -->
+          <button class="flip bibib" type="button" aria-label="Bibib card. Press to flip.">
+            <span class="flip-inner">
+              <span class="flip-face front">
+                <span class="flip-big script">BIBIB ♡</span>
+                <span class="flip-small">my special callsign</span>
+              </span>
+              <span class="flip-face back">
+                <span class="flip-text">
+                  Out of everything I could call you, this one is only yours.
+                  Whenever I say “Bibib,” it just means: <em>my person, my comfort, my favorite.</em>
+                </span>
+              </span>
+            </span>
+          </button>
+
+          <!-- KLERKLER -->
+          <button class="flip klerkler" type="button" aria-label="Klerkler card. Press to flip.">
+            <span class="flip-inner">
+              <span class="flip-face front">
+                <span class="flip-big">KLERKLER 😝</span>
+                <span class="flip-small">my favorite way to tease you</span>
+              </span>
+              <span class="flip-face back">
+                <span class="flip-text">
+                  I don't know why, but teasing you with Klerkler will never get old.
+                  <br /><small>(Warning: it's only going to continue.)</small>
+                </span>
+              </span>
+            </span>
+          </button>
+        </div>
+
+        <div class="tease-zone">
+          <button id="teaseBtn" class="btn btn-ghost" type="button">Press to be called Klerkler</button>
+          <p id="teaseOut" class="tease-out" aria-live="polite"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================
+         5. LOVE LETTER
+         ===================================================== -->
+    <section id="letter" class="section letter-sec reveal">
+      <div class="container narrow">
+        <p class="eyebrow">Written with my whole heart</p>
+        <h2 class="section-title">A Little Letter for My Bibib</h2>
+
+        <!-- ✏️ EDIT THE LETTER BELOW: change any text between the <p> tags. -->
+        <article class="letter" id="letterPaper">
+          <p class="letter-greet">Dear Bibib,</p>
+
+          <p>
+            I don't think I say it enough, but you mean so much to me. More than
+            I know how to put into words, which is funny, because I'm
+            trying really hard to do it right now.
+          </p>
+          <p>
+            I'm so happy to have you. Not just on the big days, but on the small
+            ones too. Our random conversations, the little jokes only we get,
+            even the quiet moments where we're both doing nothing. Those are some
+            of my favorite things in the world.
+          </p>
+          <p>
+            I love watching you work toward your dream. I know it's not easy,
+            and I know there are days you feel tired and unsure. But I see how far
+            you've come, and I'm so proud of the person you're becoming. I'll
+            keep supporting your dreams, whether that's with a pep talk, snacks,
+            or just being there when you need me.
+          </p>
+          <p>
+            I hope we make a lot more memories together. Good ones, silly ones,
+            and the ones that only make sense to the two of us.
+          </p>
+          <p>
+            Thank you for being you, Claire. And no, Klerkler, I still won't
+            stop teasing you. 😌
+          </p>
+
+          <p class="letter-sign">
+            Forever your biggest fan,<br />
+            <span class="script">Your Person ♡</span>
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <!-- =====================================================
+         6. INTERACTIVE SURPRISE
+         ===================================================== -->
+    <section id="surprise" class="section surprise reveal">
+      <div class="container narrow center">
+        <p class="eyebrow">Almost done...</p>
+        <h2 class="section-title">One more thing</h2>
+        <button id="surpriseBtn" class="btn btn-primary btn-big" type="button">One Last Thing, Bibib ♡</button>
+
+        <div id="finalMsg" class="final hidden" aria-live="polite">
+          <div class="final-heart" aria-hidden="true">♡</div>
+          <p>
+            Through all the busy days, sleepless nights, nursing duties, and
+            everything life brings, I hope you never forget how loved you are.
+            Keep chasing your dreams, my future nurse. I'll always be cheering
+            for you, Bibib. And yes, Klerkler, I'll never stop teasing you. ♡
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <p>Made with love, just for Claire ♡</p>
+    </footer>
+  </div>
+
+  <!-- =====================================================
+       MUSIC PLAYER (floating, visible on every screen)
+       ===================================================== -->
+  <div id="player" class="player hidden" role="region" aria-label="Music player">
+    <button id="playBtn" class="player-btn" type="button" aria-label="Play music">▶</button>
+    <div class="player-info">
+      <span class="player-title">Coming Up Roses</span>
+      <span class="player-artist">Harry Styles</span>
+      <span id="playerNote" class="player-note" aria-live="polite"></span>
+    </div>
+    <div class="visualizer" id="visualizer" aria-hidden="true">
+      <span></span><span></span><span></span><span></span><span></span>
+    </div>
+    <button id="muteBtn" class="player-btn small" type="button" aria-label="Mute music">🔊</button>
+  </div>
+
+  <!--
+    🎵 PUT YOUR AUDIO FILE HERE:  assets/audio/coming-up-roses.mp3
+    (Use a file you legally own. See README.md for details.)
+    "loop" makes the song repeat. preload="none" saves data until she presses play.
+  -->
+  <audio id="bgm" loop preload="none">
+    <source src="assets/audio/coming-up-roses.mp3" type="audio/mpeg" />
+  </audio>
+
+  <script src="js/script.js"></script>
+</body>
+</html>
