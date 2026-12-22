@@ -1,0 +1,595 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>For Claire</title>
+    <meta name="description" content="A little surprise for Claire." />
+    <meta name="theme-color" content="#fbe4e8" />
+    <!-- Tiny heart favicon (inline SVG, no extra file needed) -->
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%92%97%3C/text%3E%3C/svg%3E"
+    />
+    <!-- Fonts: elegant script/serif headings + readable body -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Dancing+Script:wght@600;700&family=Nunito:wght@400;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body class="locked">
+    <!-- Floating hearts + sparkles live here (filled by JS) -->
+    <div id="floaters" aria-hidden="true"></div>
+
+    <!-- =====================================================
+       1. LANDING / WELCOME SCREEN
+       ===================================================== -->
+    <section id="landing" class="landing">
+      <div class="landing-inner">
+        <p class="eyebrow">Hiiii bibbb AHAHHAHAHAHA</p>
+        <h1 class="landing-title">
+          For my <span class="script">Bib!</span> <span class="beat">♡</span>
+        </h1>
+        <p class="landing-sub">
+          So ga himo-himo kog website for a surprise? since you've been doing
+          well this year and I'm very very proud of uuu!
+        </p>
+        <button id="openBtn" class="btn btn-primary" type="button">
+          BIBIB e click ko!
+        </button>
+        <p class="landing-hint">Also turn your sound on mwhehehe</p>
+      </div>
+    </section>
+
+    <!-- =====================================================
+       MAIN SITE (hidden until the button is clicked)
+       ===================================================== -->
+    <div id="site" class="site hidden">
+      <!-- Navigation -->
+      <header class="nav" id="nav">
+        <a href="#about" class="nav-logo script">Bibib ♡</a>
+        <button
+          class="nav-toggle"
+          id="navToggle"
+          aria-label="Toggle menu"
+          aria-expanded="false"
+        >
+          ☰
+        </button>
+        <nav id="navLinks" class="nav-links">
+          <a href="#about">Claire</a>
+          <a href="#nurse">Future Nurse</a>
+          <a href="#nicknames">Nicknames</a>
+          <a href="#letter">Letter</a>
+          <a href="#surprise">Surprise</a>
+        </nav>
+      </header>
+
+      <!-- =====================================================
+         2. ABOUT CLAIRE
+         ===================================================== -->
+      <section id="about" class="section about reveal">
+        <div class="container narrow">
+          <p class="eyebrow">Kinsa si bibib?</p>
+          <h2 class="section-title">si Claire! <span class="heart">♡</span></h2>
+          <div class="about-card">
+            <!-- ✏️ EDIT: replace with a photo of her! Put it in assets/images and uncomment. -->
+            <!-- <img src="assets/images/claire.jpg" alt="Claire" class="portrait" /> -->
+            <p>
+              Hi bibib, I know I know corny kaayo ni website HAHAHAH pero I just
+              wanated to make something for you to show you how proud I am of
+              you. I know na it's not much pero mao raman ni akong mabuhat for
+              you as of now and really want to dedicate this website for u!
+            </p>
+            <p>
+              Kahibaw gyud ko bib na nursing school is really not that easy, mag
+              morning shifts paka, mag night shifts, inig uli mag tuon pajud
+              usahay di naka kalngkod bisan 15mins ra, di ka kaon, but look at
+              you karon? still standing and I'm really proud na you stil are!
+            </p>
+            <p>
+              And yes, you're my Bibib. You're also my <strong>baby</strong>
+              (don't roll your eyes and say "ew jejemon", kay mafeel nako rn).
+              HAHAHAHAHA
+            </p>
+          </div>
+          <div class="chips">
+            <span class="chip">Akong baby</span>
+            <span class="chip">Akong lablab</span>
+            <span class="chip">Saputon pero love japon</span>
+            <span class="chip">bibibbbb</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- =====================================================
+         3. NURSING STUDENT APPRECIATION
+         ===================================================== -->
+      <section id="nurse" class="section nurse reveal">
+        <div class="container">
+          <p class="eyebrow">
+            Sa babaeng dili na matug kay mag chapter exam lage daw
+          </p>
+          <h2 class="section-title">
+            Also to my fav Nurse! <span class="heart">♡</span>
+          </h2>
+
+          <!-- Animated heartbeat (ECG) line -->
+          <div class="ecg-wrap" aria-hidden="true">
+            <svg class="ecg" viewBox="0 0 600 80" preserveAspectRatio="none">
+              <path
+                class="ecg-path"
+                d="M0 40 H180 L205 40 L220 12 L240 68 L258 24 L272 40 H420 L440 40 L452 22 L466 58 L480 40 H600"
+              />
+            </svg>
+          </div>
+
+          <div class="nurse-grid">
+            <article class="nurse-card">
+              <div class="icon">📚</div>
+              <h3>Your Hard Work</h3>
+              <p>
+                To all those late nights na gatuon ka for exams, quizzes,
+                research, case study, sa sigeg balik2 sa hospital it's really
+                paying off na bib! and I'm so proud of you for getting this far
+                bisan mo ingon nakag "kapoy nako", "basin wala nako ugma
+                bib","bye (sabay roll eyes na emoji)", but here you are abot
+                gihapon abot pa ganig December na mas healthy pa kaysa nako
+                HAHAHHA.
+              </p>
+            </article>
+            <article class="nurse-card">
+              <div class="icon">🩺</div>
+              <h3>Your Determination</h3>
+              <p>
+                Lisod kaayo ang nursing school pero abot raman gihapon diay, abi
+                ko bag di mo pasar sa midterms HAHAHHAHAAH
+              </p>
+            </article>
+            <article class="nurse-card">
+              <div class="icon">💗</div>
+              <h3>Your Heart</h3>
+              <p>
+                I'm actually blessed pud bib na ingana imong treatment nako is
+                lahi pod, even though you don't show it sometimes na mingawon ka
+                nako mafeel man japon nako gud HAHAHHA and I'm also very
+                thankful na hing abot ta diri na chapter, it's almost new year
+                and here we are still together wowowow!
+              </p>
+            </article>
+            <article class="nurse-card">
+              <div class="icon">🫂</div>
+              <h3>Traa to Claire</h3>
+              <p>
+                Reminder lang always bib, Eat breakfast, drink water, and ayaw
+                sigeg coke! grrrr!
+              </p>
+            </article>
+          </div>
+
+          <!-- Self-care checklist (interactive) -->
+          <div class="selfcare">
+            <h3 class="script">Bibib checklisttttt!!</h3>
+            <ul class="checklist" id="checklist">
+              <li>
+                <label
+                  ><input type="checkbox" />
+                  <span>Love ka ni Traa!</span></label
+                >
+              </li>
+              <li>
+                <label
+                  ><input type="checkbox" />
+                  <span>Niinom na ug tubig</span></label
+                >
+              </li>
+              <li>
+                <label><input type="checkbox" /> <span>Nag nap na</span></label>
+              </li>
+              <li>
+                <label><input type="checkbox" /> <span>Naligo na</span></label>
+              </li>
+              <li>
+                <label><input type="checkbox" /> <span>Humort na</span></label>
+              </li>
+            </ul>
+            <p class="checklist-msg" id="checklistMsg" aria-live="polite"></p>
+          </div>
+
+          <!-- =====================================================
+             PHOTO GALLERY (tap arrows, swipe, or tap a thumbnail)
+             ✏️ EDIT captions in each thumbnail's data-caption
+             ===================================================== -->
+          <div class="gallery" id="gallery">
+            <h3 class="script">Us lang gud ♡</h3>
+            <p class="gallery-hint">Swipe bib, tas tap the photo</p>
+
+            <figure class="polaroid">
+              <button
+                class="gallery-photo"
+                id="galleryPhoto"
+                type="button"
+                aria-label="Send hearts"
+              >
+                <img
+                  id="galleryImg"
+                  src="assets/images/hammock-smile.jpg"
+                  alt="Hammock days with my bibib ♡"
+                />
+              </button>
+              <figcaption class="script" id="galleryCaption" aria-live="polite">
+                waw
+              </figcaption>
+            </figure>
+
+            <div class="gallery-controls">
+              <button
+                class="gallery-arrow"
+                id="galleryPrev"
+                type="button"
+                aria-label="Previous photo"
+              >
+                ‹
+              </button>
+              <span class="gallery-count" id="galleryCount">1 / 9</span>
+              <button
+                class="gallery-arrow"
+                id="galleryNext"
+                type="button"
+                aria-label="Next photo"
+              >
+                ›
+              </button>
+            </div>
+
+            <div class="thumbs" id="thumbs">
+              <button
+                class="thumb"
+                type="button"
+                data-src="assets/images/hammock-smile.jpg"
+                data-caption="lablab"
+                aria-label="Show photo: Hammock days with my bibib ♡"
+              >
+                <img
+                  src="assets/images/hammock-smile-thumb.jpg"
+                  alt=""
+                  loading="lazy"
+                />
+              </button>
+              <button
+                class="thumb"
+                type="button"
+                data-src="assets/images/hammock-pout.jpg"
+                data-caption="waw oh, cutie"
+                aria-label="Show photo: Pout check HAHAHA"
+              >
+                <img
+                  src="assets/images/hammock-pout-thumb.jpg"
+                  alt=""
+                  loading="lazy"
+                />
+              </button>
+              <button
+                class="thumb"
+                type="button"
+                data-src="assets/images/hammock-kiss.jpg"
+                data-caption="Mwaaa!"
+                aria-label="Show photo: Sneaky kiss, mwaa!"
+              >
+                <img
+                  src="assets/images/hammock-kiss-thumb.jpg"
+                  alt=""
+                  loading="lazy"
+                />
+              </button>
+              <button
+                class="thumb"
+                type="button"
+                data-src="assets/images/holding-hands.jpg"
+                data-caption="Favorite nakong kamot bib HEHEHE"
+                aria-label="Show photo: Akong fav na gunitan"
+              >
+                <img
+                  src="assets/images/holding-hands-thumb.jpg"
+                  alt=""
+                  loading="lazy"
+                />
+              </button>
+              <button
+                class="thumb"
+                type="button"
+                data-src="assets/images/hand-kiss.jpg"
+                data-caption="Imissyoubib :c"
+                aria-label="Show photo: Imong kamot, akong comfort"
+              >
+                <img
+                  src="assets/images/hand-kiss-thumb.jpg"
+                  alt=""
+                  loading="lazy"
+                />
+              </button>
+              <button
+                class="thumb"
+                type="button"
+                data-src="assets/images/tiktok-time.jpg"
+                data-caption="zzzz"
+                aria-label="Show photo: TikTok time (ako ang unlan)"
+              >
+                <img
+                  src="assets/images/tiktok-time-thumb.jpg"
+                  alt=""
+                  loading="lazy"
+                />
+              </button>
+              <button
+                class="thumb"
+                type="button"
+                data-src="assets/images/vc-pillow.jpg"
+                data-caption="Bisan sa VC cute japon ka"
+                aria-label="Show photo: Bisan sa VC cute japon ka"
+              >
+                <img
+                  src="assets/images/vc-pillow-thumb.jpg"
+                  alt=""
+                  loading="lazy"
+                />
+              </button>
+              <button
+                class="thumb"
+                type="button"
+                data-src="assets/images/vc-sleepy.jpg"
+                data-caption="missyousomuch"
+                aria-label="Show photo: Tulog na ko, peace sign pa ka"
+              >
+                <img
+                  src="assets/images/vc-sleepy-thumb.jpg"
+                  alt=""
+                  loading="lazy"
+                />
+              </button>
+              <button
+                class="thumb"
+                type="button"
+                data-src="assets/images/hammock-us.jpg"
+                data-caption="wow oh"
+                aria-label="Show photo: Kita ra duha ♡"
+              >
+                <img
+                  src="assets/images/hammock-us-thumb.jpg"
+                  alt=""
+                  loading="lazy"
+                />
+              </button>
+            </div>
+          </div>
+
+          <blockquote class="big-quote">
+            "Again bib, I'm always here if you need something, whether it's
+            time, or assurance, I'M always here for you ha. MWAAAAAA!"
+          </blockquote>
+        </div>
+      </section>
+
+      <!-- =====================================================
+         4. OUR LITTLE NICKNAMES
+         ===================================================== -->
+      <section id="nicknames" class="section nicknames reveal">
+        <div class="container">
+          <p class="eyebrow">Our little language</p>
+          <h2 class="section-title">Callsign daw</h2>
+          <p class="section-sub">Tap or hover on a card</p>
+
+          <div class="flip-grid">
+            <!-- BIBIB -->
+            <button
+              class="flip bibib"
+              type="button"
+              aria-label="Bibib card. Press to flip."
+            >
+              <span class="flip-inner">
+                <span class="flip-face front">
+                  <span class="flip-big script">BIBIB ♡</span>
+                  <span class="flip-small">love u huhu</span>
+                </span>
+                <span class="flip-face back">
+                  <span class="flip-text">
+                    Sa kadaghan nakong pwedeng matawag, Bib jud ang ni prevail
+                    HAHAHAH grabe, kadumdom paka bib? ana kag jejemon ang bib
+                    sauna HAHAHAHAH pero karon we call each other Bib/bibib na
+                    and I love it. HAHAAHAH cute sha guard
+                    <em>love you so much bib!</em>
+                  </span>
+                </span>
+              </span>
+            </button>
+
+            <!-- KLERKLER -->
+            <button
+              class="flip klerkler"
+              type="button"
+              aria-label="Klerkler card. Press to flip."
+            >
+              <span class="flip-inner">
+                <span class="flip-face front">
+                  <span class="flip-big">KLERKLER</span>
+                  <span class="flip-small">HAHAHAHAHA</span>
+                </span>
+                <span class="flip-face back">
+                  <span class="flip-text">
+                    I still remember bib, sa una pa na himoan ka nakong nickname
+                    kay Klerkler tas masuko ka kay jejemon HAHAHAHHAHA, feeling
+                    close ko back then ("back then ra diay? karon diay?" feel
+                    nako mao nay nisud sa imo utok rn HAHAHHA) pero naundang cuz
+                    masuko ka duh. MWAA!
+                    <br />
+                  </span>
+                </span>
+              </span>
+            </button>
+          </div>
+
+          <div class="tease-zone">
+            <button id="teaseBtn" class="btn btn-ghost" type="button">
+              Press me daw bib mwehehehe
+            </button>
+            <p id="teaseOut" class="tease-out" aria-live="polite"></p>
+          </div>
+        </div>
+      </section>
+
+      <!-- =====================================================
+         5. LOVE LETTER
+         ===================================================== -->
+      <section id="letter" class="section letter-sec reveal">
+        <div class="container narrow">
+          <p class="eyebrow">Luh unsa ni?</p>
+          <h2 class="section-title">
+            Just a lil experience for the past months since july(that day)
+          </h2>
+
+          <!-- ✏️ EDIT THE LETTER BELOW: change any text between the <p> tags. -->
+          <article class="letter" id="letterPaper">
+            <p class="letter-greet">Hi Bibib!,</p>
+
+            <p>
+              I think I've told you a thousand times right now na love tika
+              kaayo and I won't stop hehe. I know dili pa ta legal and all not
+              official pero what I'm feeling right now is the real thing and
+              hopefully mao sab imo ma feel sa imo heart. Have I thanked you
+              enough yet sa imo gihatag nako na bag as a birthday gift back
+              then? baga ra kaykog nawng pud no kay gidawat nako bisan nakasala
+              nimo.
+            </p>
+            <p>
+              To be honest bib, kadtong time na I f*kced up tungod sa akong
+              nabuhat, after adto wala na gyud koy mahimo lain at that time I've
+              told you a thousand times already na walay malisya and everything
+              but I know na dili to enough kay your trust was broken, I was sick
+              of myself back then, I don't deserve your trust and you as a whole
+              bib pero here I am, I'm with you, you gave me a second chance to
+              prove myself not just through words/chats but sa actions also. But
+              this time around bib, I hope nakita nimo na naay change bisan
+              gamay, since change is not instant but a process.
+            </p>
+            <p>
+              Okayyy, enough na anang sad sad uy kay di ta malipay ana, How's
+              your Christmas/Newyear so far bib? I hope you enjoyed it bisan
+              daghang nahitabo karon with your family I'm Glad na okay ra sila
+              lolo, imong papa, also mama, I pray na karon 2027 God will renew
+              their strength and health, and I hope you will be able to spend
+              more time with them and your siblings. Not just your sibling pero
+              your whole family like ig-agaw and etc. We actually prayed for
+              quite some time na makauli imong papa because nihilak na ka one
+              time sa call, and nakafeel pud ko, I could somehow relate to that
+              pain. But Thank you lord na nakauli si tito!!!
+            </p>
+            <p>
+              Medjo taas akong message pero lage, hapit nani mahuman. HEHEHEHE
+            </p>
+            <p>
+              Thank you so much bib for letting me be a part of your year, I
+              really appreciate it tanan tanan and I hope that madugangan pa kag
+              blessings karon na year hapit naka mo graduate and I pray na ma
+              fullfill imong dreams na makapasar pud sa Board Exam bib, okay
+              dili nana dream but that will surely be a reality and while you're
+              at it, naa pod ko diri mag support nimo, as always, If you need
+              something just tell me, one call away rajud ko bib and whatever
+              makaya nako, akong buhaton!
+            </p>
+
+            <p class="letter-sign">
+              Forever your biggest fan,<br />
+              <span class="script">Imong bibib</span>
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <!-- =====================================================
+         6. INTERACTIVE SURPRISE
+         ===================================================== -->
+      <section id="surprise" class="section surprise reveal">
+        <div class="container narrow center">
+          <p class="eyebrow">Almost done...</p>
+          <h2 class="section-title">One more thing</h2>
+          <button
+            id="surpriseBtn"
+            class="btn btn-primary btn-big"
+            type="button"
+          >
+            One Last Thing, Bib!!!
+          </button>
+
+          <div id="finalMsg" class="final hidden" aria-live="polite">
+            <div class="final-heart" aria-hidden="true">♡</div>
+            <p>
+              Last najud ni bib, gikapoy naman guro kag basa HAHAHAHAHAH sooo
+              thanks for sticking to this part bib, I really appreciate your
+              time karon and I hope that you'll like my gift nimo! hopefully
+              nabasa ni nimo before nimo gi open ang gift hehehehehe unta nigana
+              ra ji ar ar ar ar!!!! I hope you never forget how loved you are.
+              Keep chasing your dreams, my future nurse. I'll always be cheering
+              for you, Bibib. And yes, Klerkler, I'll never stop teasing you. ♡
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <footer class="footer">
+        <p>I LOVE YOU SO MUCH BIB!!! ♡</p>
+      </footer>
+    </div>
+
+    <!-- =====================================================
+       MUSIC PLAYER (floating, visible on every screen)
+       ===================================================== -->
+    <div
+      id="player"
+      class="player hidden"
+      role="region"
+      aria-label="Music player"
+    >
+      <button
+        id="playBtn"
+        class="player-btn"
+        type="button"
+        aria-label="Play music"
+      >
+        ▶
+      </button>
+      <div class="player-info">
+        <span class="player-title">Fav sakong bib</span>
+        <span class="player-artist"
+          >Love
+          <ul></ul
+        ></span>
+        <span id="playerNote" class="player-note" aria-live="polite"></span>
+      </div>
+      <div class="visualizer" id="visualizer" aria-hidden="true">
+        <span></span><span></span><span></span><span></span><span></span>
+      </div>
+      <button
+        id="muteBtn"
+        class="player-btn small"
+        type="button"
+        aria-label="Mute music"
+      >
+        🔊
+      </button>
+    </div>
+
+    <!--
+    🎵 PUT YOUR AUDIO FILE HERE:  assets/audio/coming-up-roses.mp3
+    (Use a file you legally own. See README.md for details.)
+    "loop" makes the song repeat. preload="none" saves data until she presses play.
+  -->
+    <audio id="bgm" loop preload="none">
+      <source src="assets/audio/coming-up-roses.mp3" type="audio/mpeg" />
+    </audio>
+
+    <script src="js/script.js"></script>
+  </body>
+</html>
